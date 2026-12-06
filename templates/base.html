@@ -6,30 +6,36 @@
 
     <title>{%  block title %} dobreczytanie {% endblock %}</title>
 
+    <!-- Icon  -->
     <link rel="shortcut icon" href="{{ url_for('static', filename='favicon.ico')}}">
     
+    <!-- Bootstrap -->
     <link 
         href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" 
         rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" 
         crossorigin="anonymous">
+    <!-- CSS -->
+    <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
 
 </head>
-<body>
+<body class="d-flex flex-column min-vh-100">
     <nav class="header">
-        <div class="container">
+        <div class="container d-flex justify-content-between align-items-center">
 
+            <!-- website name -->
             <a class="navbar-brand fw-bold"
                 href="{{ url_for('home') }}">
                 dobreczytanie
             </a>
 
-            <div class="navbar" id="mainNavbar">
+            <!-- navigation bar -->
+            <div class="d-flex align-items-center gap-3">
                     {% if not session.user_id %}
-                    <li class="nav-item"><a class="nav-link" href="{{ url_for('auth.login_page') }}">Login</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ url_for('auth.register_page') }}">Register</a></li>
+                    <a class="nav-link" href="{{ url_for('auth.login_page') }}">Login</a>
+                    <a class="nav-link" href="{{ url_for('auth.register_page') }}">Register</a>
                     {% else %}
-                    <li class="nav-item"><a class="nav-link" href="{{ url_for('add_book') }}">Add book</a></li>
-                    <li class="nav-item"><a class="nav-item" href="{{ url_for('auth.logout_user') }}">Logout</a></li>
+                    <a class="nav-link" href="{{ url_for('add_book') }}">Add book</a>
+                    <a class="nav-item" href="{{ url_for('auth.logout_user') }}">Logout</a>
                     {% endif %}
             </div>
         </div>
@@ -52,7 +58,7 @@
         {% endif %}
     {% endwith %}
 
-    <main class="container py-4">
+    <main class="container py-4 flex-grow-1">
 
         {% block main %}
 

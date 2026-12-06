@@ -1,0 +1,58 @@
+/* colour palette */
+
+:root {
+    --primary-color: #E6692A;
+    --secondary-color: #34685C;
+    --background-color: #1E404F;
+    --text-color: #edbb30;
+    --accent-color: #CC2132;
+    --border-color: #edbb30;
+}
+
+/* general website styling */
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+/* navbar */
+
+.header {
+    background-color: var(--background-color);
+    padding: 15px 0;
+}
+
+.header a {
+    color: var(--text-color);
+    text-decoration: none;
+}
+
+.header a:hover {
+    color: var(--accent-color);
+}
+
+/* main heading */
+
+header h1 {
+    color: var(--accent-color);
+}
+
+/* buttons */
+
+.btn-primary {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+/* footer */
+
+footer {
+    border-color: var(--border-color) !important;
+    color: var(--text-color);
+}
