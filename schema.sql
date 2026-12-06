@@ -11,7 +11,6 @@ CREATE TABLE IF NOT EXISTS Books (
     author TEXT,
     year INTEGER,
     description TEXT,
-    genre TEXT,
     user_id INTEGER
 );
 

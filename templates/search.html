@@ -6,20 +6,30 @@ Search for "{{ query }}"
 
 {% block main %}
 
-<h2>Search results for "{{ query }}":</h2>
+<h3 class="mb-4">Search results for "{{ query }}":</h3>
 
-{% for book in books %}
-<div class="grid">
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
+    {% for book in books %}
+    <div class="col">
+        <article class="card h-100 p-3">
 
-    <article>
-        <h3><a href="{{ url_for('book_details', id=book.book_id) }}">
-            {{ book.title }}
-        </a></h3>
-    <p class="author">{{ book.author }}</p>
-    <p class="description">{{ book.description }}</p>
-        
-    </article>
-</div>
+            <h5 class="card-title">
+                <a class="card-title" 
+                    href="{{ url_for('book_details', id=book.book_id) }}">
+                    {{ book.title }} ({{ book.year }})
+                </a>
+            </h5>
+
+            <p class="card-subtitle text-muted small-mb-2">
+                {{ book.author }}
+            </p>
+
+            <p class="card-text description">
+                {{ book.description }}
+            </p>
+        </article>
+    </div>
 {% endfor %}
+</div>
 
 {% endblock %}

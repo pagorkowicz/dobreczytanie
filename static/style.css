@@ -1,12 +1,20 @@
 /* colour palette */
 
 :root {
-    --primary-color: #E6692A;
-    --secondary-color: #34685C;
+    /* main colours */
+    --primary-color: #edbe30;
+    --secondary-color: #34685c9d;
     --background-color: #1E404F;
-    --text-color: #edbb30;
+
+    /* text */
+    --text-color: #e9bd96;
+
+    /* accents */
     --accent-color: #CC2132;
-    --border-color: #edbb30;
+    --border-color: #e6692a;
+
+    /* other */
+    --card-background: #909820;
 }
 
 /* general website styling */
@@ -24,7 +32,7 @@ body {
 }
 
 .header a {
-    color: var(--text-color);
+    color: var(--primary-color);
     text-decoration: none;
 }
 
@@ -53,6 +61,25 @@ header h1 {
 /* footer */
 
 footer {
-    border-color: var(--border-color) !important;
+    border-color: var(--secondary-color) !important;
+    color: var(--text-color);
+}
+
+/* search results */
+
+.card {
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+}
+
+.card-title a {
+    color: var(--border-color);
+}
+
+.card-title a:hover {
+    color: var(--accent-color);
+}
+
+.card-subtitle {
     color: var(--text-color);
 }
