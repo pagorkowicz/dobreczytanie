@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}
+Books with tag "{{ tag.name }}"
+{% endblock %}
+
+{% block main %}
+<h2>Books with tag "{{ tag.name }}":</h2>
+
+{% for book in books %}
+<article>
+    <a href="{{ url_for('book_details', id=book.book_id) }}">
+        {{ book.title }}
+    </a>
+    <p class="author">Author: {{ book.author }}</p>
+    <p class="description">{{ book.description }}</p>
+</article>
+{% else %}
+<article>No results</article>
+{% endfor %}
+{% endblock %}

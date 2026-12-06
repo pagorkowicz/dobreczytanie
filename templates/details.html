@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ book.title }} - dobreczytanie
+{% endblock %}
+
+{% block main %}
+
+<h1>{{ book.title }}</h1>
+
+<section class="book-info">
+    <p class="author">Author: {{ book.author }}</p>
+    <p class="description">Description: {{ book.description }}</p>
+    <p class="year">Year: {{ book.year }}</p>
+    <p class="tags">
+        <ol>
+            {% for tag in tags %}
+            <li><a href="{{ url_for('tag_page', id=tag.tag_id) }}">{{ tag.name }}</a></li>
+            {% endfor %}
+        </ol>
+    </p>
+</section>
+
+<section class="something-else">
+    <h2>I don't really know abt ratings</h2>
+</section>
+
+{% endblock %}

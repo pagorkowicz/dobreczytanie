@@ -1,0 +1,9 @@
+# Secret key
+secret_key
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Environment variables
+.env

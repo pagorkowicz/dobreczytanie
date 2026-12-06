@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block main %}
+
+<section id="search">
+    <h2>Search for a book</h2>
+    <form action="/search" method="GET">
+        <input type="text" name="query" placeholder="Enter title..." required>
+        <button type="submit">Search</button>
+    </form>
+</section>
+
+{% endblock %}
