@@ -2,9 +2,13 @@ from flask import Flask, render_template, abort, request, redirect, url_for, ses
 from bookshelf import books
 import sqlite3
 from auth import auth, login_required
+import nh3
+from flask_wtf import CSRFProtect
+
 from db import get_db
 
 app = Flask(__name__)
+csrf = CSRFProtect(app)
 app.register_blueprint(auth)
 with open("secret_key") as file:
     app.secret_key = file.read()
@@ -67,9 +71,9 @@ def add_book_page():
 @app.post("/add")
 @login_required
 def add_book():
-    title = request.form['title']
-    author = request.form['author']
-    description = request.form['description']
+    title = nh3.clean(request.form['title'])
+    author = nh3.clean(request.form['author'])
+    description = nh3.clean(request.form['description'])
     year = request.form['year']
 
     tags = request.form["tags"].split(",") # separating tags with ,
